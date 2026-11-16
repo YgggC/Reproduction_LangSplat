@@ -4,9 +4,8 @@
 > **Target paper**: *[CVPR 2024 Highlight] LangSplat: 3D Language Gaussian Splatting* (Minghan Qin, Wanhua Li, et al.)  
 > **Verified GPU**: NVIDIA GeForce RTX 3090  
 > **Source footage**: Smartphone video of a dense tabletop scene  
-> **Evidence note**: Hardware and output figures below are taken from [`metrics/experiment_audit.json`](metrics/experiment_audit.json); artifact timestamps and stage records are taken from [`metrics/cloud_forensic_timeline.json`](metrics/cloud_forensic_timeline.json). These JSON files do not establish total cloud cost, full machine uptime, per-stage GPU/RAM usage, or image-quality scores.  
+> **Evidence note**: Hardware and output figures are from [`metrics/experiment_audit.json`](metrics/experiment_audit.json); TensorBoard-derived training metrics and times are from [`metrics/tfevents_verified_metrics.json`](metrics/tfevents_verified_metrics.json); filesystem artifact timestamps are from [`metrics/cloud_forensic_timeline.json`](metrics/cloud_forensic_timeline.json). These sources report different dates for some stages and should be read separately.  
 > 🌐 **Interactive Viewer**: Launch [`index.html`](index.html) in any browser for an interactive, side-by-side square grounding explorer.
-
 
 This directory contains the reproduction materials, audit records, and open-vocabulary 3D querying results from a custom smartphone-captured scene.
 
@@ -14,7 +13,7 @@ This directory contains the reproduction materials, audit records, and open-voca
 
 ## 📸 Visual Showcase & 3D Object Localization
 
-The images below show the scene and example language-query results included in this repository. They are presented as qualitative results; the two metrics JSON files do not provide quantitative localization accuracy or confidence scores.
+The images below show the scene and example language-query results included in this repository. They are presented as qualitative results; the metrics JSON files do not provide quantitative localization accuracy scores.
 
 ### 1. Scene Overview & Original Frame
 
@@ -60,7 +59,7 @@ The images below show the scene and example language-query results included in t
 
 ## 📊 Audited Metrics & Timestamp Evidence
 
-### Values recorded in `experiment_audit.json`
+### Hardware, dataset, and output recorded in `experiment_audit.json`
 
 | Metric | Recorded value |
 | :--- | :--- |
@@ -73,19 +72,32 @@ The images below show the scene and example language-query results included in t
 | Trained 3DGS point count | 615,250 |
 | Point-cloud checkpoint | `point_cloud/iteration_30000/point_cloud.ply` |
 
-### Timing evidence in `cloud_forensic_timeline.json`
+### Training metrics verified from TensorBoard event files
+
+Values below are parsed from binary TensorBoard event files as described in `tfevents_verified_metrics.json`; reported durations are those recorded in that audit.
+
+| Stage | Steps / iterations | Event-file time window | Duration | Recorded metrics / qualification |
+| :--- | :---: | :--- | :---: | :--- |
+| RGB 3DGS training | 30,000 iterations | 2026-11-15 21:29:16–21:40:25 | 668.86 sec (11.15 min) | L1 loss: 0.2045 initially, 0.0188 finally; PSNR at 7,000 iterations: 28.3971; final PSNR: 29.9217; final viewpoint L1: 0.0176 |
+| SAM/OpenCLIP distillation | 168 images | 2026-11-15 21:40:25–22:50:34 | 70.15 min window; 63.02 min estimated compute | Derived from wall-clock gap; estimate basis is about 22.51 sec/image (~3,781 sec tqdm-measured duration), not a direct event-file training duration |
+| Autoencoder training | 29,600 steps | 2026-11-15 22:50:34–23:09:06 | 1,112.06 sec (18.53 min) | TensorBoard event-file timing |
+| LangSplat language-field training | 30,000 iterations | 2026-11-15 23:09:14–23:21:39 | 744.42 sec (12.41 min) | Feature L1 loss: 0.4925 initially, 0.0599 finally |
+
+### Filesystem artifact timestamps in `cloud_forensic_timeline.json`
 
 | Stage/artifact record | Recorded evidence | Interpretation |
 | :--- | :--- | :--- |
-| Video frame extraction | 168 files; 6.5 seconds between first and last file timestamps | File-timestamp span, not necessarily process runtime |
-| COLMAP SfM | 2026-11-16 03:36:57–04:16:28; 39.51 minutes recorded | Stage duration explicitly recorded in the JSON |
-| RGB 3DGS | Checkpoint timestamp: 2026-11-16 04:40:29 | No training start time or duration is recorded |
-| SAM/CLIP distillation artifacts | 168 files; 1.0-second timestamp span | Artifact timestamp span; not a reliable measure of compute duration |
-| Autoencoder 3D projection artifacts | 168 files; 0-second timestamp span | Artifact timestamp span; not a reliable measure of compute duration |
-| LangSplat rendering artifacts | 168 files; 45.4-second timestamp span | Recorded timestamp span for the artifact set |
-| Overall observed artifact span | 2026-11-16 02:05:03 (first extracted frame) to 06:24:54 (last rendering artifact): about 4 h 19 min 51 sec | Span between these recorded file timestamps; not verified machine uptime or active compute time |
+| Video frame extraction | 168 files; 2026-11-16 02:05:03–02:05:10; 6.5 sec span (0.11 min) | Filesystem timestamp span, not necessarily process runtime |
+| COLMAP SfM | 2026-11-16 03:36:57–04:16:28; 39.51 min | Stage duration explicitly recorded in the JSON |
+| RGB 3DGS | Checkpoint saved at 2026-11-16 04:40:29 | Artifact timestamp only; this file does not record the training start time or duration |
+| SAM/CLIP distillation artifacts | 168 files; 2026-11-16 05:45:24–05:45:25; 1.0 sec span | Filesystem timestamp span; not a reliable measure of compute duration |
+| Autoencoder 3D projection artifacts | 168 files; 2026-11-16 06:09:13; 0 sec span | Filesystem timestamp span; not a reliable measure of compute duration |
+| LangSplat rendering artifacts | 168 files; 2026-11-16 06:24:09–06:24:54; 45.4 sec span | Timestamp span for the artifact set |
+| Overall observed artifact span | 2026-11-16 02:05:03–06:24:54; about 4 h 19 min 51 sec | Span between first extracted-frame and last rendering-artifact timestamps; not verified machine uptime or total compute time |
 
-The JSON evidence does **not** contain the initial SfM point count, per-stage GPU or RAM peaks, total billed machine uptime, or experiment cost. For binary-extracted TensorBoard training curves and step durations, refer to [`metrics/tfevents_verified_metrics.json`](metrics/tfevents_verified_metrics.json) (recording **11.15 min** for base 3DGS to reach **29.92 dB PSNR**, **18.53 min** for 100-epoch autoencoder training, and **12.41 min** for 30k LangSplat feature field training).
+**Timestamp caveat:** TensorBoard event data records training on 2026-11-15, while the filesystem timeline records related artifacts on 2026-11-16. The metrics files do not explain this date offset, so these clocks/timelines are presented as separate evidence and should not be combined into a single end-to-end chronology. In particular, the filesystem timestamp spans for distillation and projection should not be interpreted as compute durations.
+
+The available JSON evidence does **not** contain the initial SfM point count, per-stage GPU or RAM peaks, total billed machine uptime, or experiment cost. TensorBoard metrics are available only for the stages and values listed above; no quantitative localization accuracy metric is provided by these audit files.
 
 ---
 
@@ -111,7 +123,8 @@ flowchart TD
 ### Two Ways to Run:
 
 #### Option A: One-Click CLI Benchmark Profiler (`auto_pipeline.py`)
-Run the entire 8-stage pipeline from a single terminal command. It automatically instruments elapsed time, peak GPU VRAM, stdout logs, and generates `{scene}_experiment_report.md` upon completion:
+Run the entire 8-stage pipeline from a single terminal command. It automatically instruments elapsed time, peak GPU VRAM, stdout logs, and generates `{scene}_experiment_report.md` upon completion.
+
 ```bash
 python auto_pipeline.py \
   --video /path/to/video.mov \
@@ -120,10 +133,11 @@ python auto_pipeline.py \
   --fps 2 \
   --max_dim 1600
 ```
+
 *(Tip: append `--dry_run` to test argument validation and logging paths without launching heavy CUDA compute.)*
 
 #### Option B: Step-by-Step Interactive Notebook (`New_Scene_Automated_Pipeline.ipynb`)
-Open [`New_Scene_Automated_Pipeline.ipynb`](New_Scene_Automated_Pipeline.ipynb) to inspect intermediate outputs, check point clouds after each step, and visualize the auto-generated markdown report directly inside Jupyter.
+Open [`New_Scene_Automated_Pipeline.ipynb`](New_Scene_Automated_Pipeline.ipynb) to inspect intermediate outputs, check point clouds after each step, and visualize the auto-generated markdown report.
 
 ---
 
@@ -136,7 +150,7 @@ custom_scene_reproduction/
 ├── auto_pipeline.py                     # One-click CLI pipeline & profiling harness
 ├── New_Scene_Automated_Pipeline.ipynb   # Interactive pipeline notebook with embedded flowchart
 ├── LangSplat_Reproduction.ipynb         # Historical execution notebook for current scene
-├── TECHNICAL_REPORT.md                  # Comprehensive 9-challenge engineering troubleshooting report
+├── TECHNICAL_REPORT.md                  # Engineering troubleshooting report
 ├── metrics/
 │   ├── experiment_audit.json            # Hardware specs and checkpoint point counts
 │   ├── cloud_forensic_timeline.json     # Filesystem timestamp forensics
@@ -161,4 +175,4 @@ custom_scene_reproduction/
 
 ## 🚀 How to Run the Reproduction Notebook
 
-Open [`LangSplat_Reproduction.ipynb`](LangSplat_Reproduction.ipynb) in JupyterLab, VS Code, or Google Colab. Review the notebook's environment and data-path settings before running it; hardware availability and dependency versions may differ from the audited run.
+Open [`LangSplat_Reproduction.ipynb`](LangSplat_Reproduction.ipynb) in JupyterLab, VS Code, or Google Colab. Review the notebook's environment and data-path settings before running it; hardware availability, CUDA/PyTorch compatibility, and the original dataset paths may need adjustment for your environment.

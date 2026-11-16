@@ -1,0 +1,55 @@
+{
+  "collection_timestamp": "2026-11-16 07:42:45",
+  "stages": {
+    "1_video_frame_extraction": {
+      "file_count": 168,
+      "first_file_time": "2026-11-16 02:05:03",
+      "last_file_time": "2026-11-16 02:05:10",
+      "duration_minutes": 0.11,
+      "duration_seconds": 6.5
+    },
+    "2_colmap_sfm": {
+      "start_time": "2026-11-16 03:36:57",
+      "end_time": "2026-11-16 04:16:28",
+      "duration_minutes": 39.51
+    },
+    "3_rgb_3dgs_training": {
+      "checkpoint_saved_time": "2026-11-16 04:40:29",
+      "point_cloud_path": "/root/autodl-tmp/my_scene/output/my_scene_-1/point_cloud/iteration_30000/point_cloud.ply"
+    },
+    "4_sam_clip_distillation": {
+      "file_count": 168,
+      "first_file_time": "2026-11-16 05:45:24",
+      "last_file_time": "2026-11-16 05:45:25",
+      "duration_minutes": 0.02,
+      "duration_seconds": 1.0
+    },
+    "5_autoencoder_dim3_projection": {
+      "file_count": 168,
+      "first_file_time": "2026-11-16 06:09:13",
+      "last_file_time": "2026-11-16 06:09:13",
+      "duration_minutes": 0.0,
+      "duration_seconds": 0.0
+    },
+    "6_langsplat_rendering": {
+      "file_count": 168,
+      "first_file_time": "2026-11-16 06:24:09",
+      "last_file_time": "2026-11-16 06:24:54",
+      "duration_minutes": 0.76,
+      "duration_seconds": 45.4
+    }
+  },
+  "recent_commands": [
+    "cd /root && git clone https://github.com/minghanqin/LangSplat.git --recursive && cd LangSplat && pip install torch==1.12.1+cu116 torchvision==0.13.1+cu116 torchaudio==0.12.1 --extra-index-url https://download.pytorch.org/whl/cu116",
+    "source /etc/network_turbo",
+    "cd /root",
+    "git clone https://github.com/minghanqin/LangSplat.git --recursive",
+    "git clone https://gitee.com/mirrors/LangSplat.git --recursive",
+    "git clone https://ghproxy.com/https://github.com/minghanqin/LangSplat.git --recursive",
+    "cd /root",
+    "unzip LangSplat.zip",
+    "rm -rf /root/LangSplat",
+    "git clone https://ghproxy.com/https://github.com/minghanqin/LangSplat.git /root/LangSplat",
+    "git clone https://gitclone.com/github.com/minghanqin/LangSplat.git /root/LangSplat"
+  ]
+}

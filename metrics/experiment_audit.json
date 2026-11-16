@@ -1,0 +1,10 @@
+{
+  "gpu_device": "NVIDIA GeForce RTX 3090",
+  "vram_gb": 23.56,
+  "cuda_version": "11.8",
+  "torch_version": "2.0.0+cu118",
+  "dataset_images_count": 168,
+  "image_dimensions_WxH": "900 x 1600",
+  "trained_3dgs_points": 615250,
+  "trained_point_cloud_file": "/root/autodl-tmp/my_scene/output/my_scene_-1/point_cloud/iteration_30000/point_cloud.ply"
+}

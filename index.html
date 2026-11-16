@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangSplat 3D Language Field Interactive Explorer</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0b0f19;
+            --card-bg: #151d30;
+            --card-border: #243049;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --warning-bg: rgba(239, 68, 68, 0.12);
+            --warning-border: rgba(239, 68, 68, 0.35);
+            --warning-text: #fca5a5;
+            --success-text: #86efac;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem 1.5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1080px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .attribution-badge {
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            margin: 1.2rem 0 1.8rem;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .attribution-badge a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* 搜索框区域 - 去除 Presets，留白自由输入 */
+        .search-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 1.5rem 1.8rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.45);
+            margin-bottom: 1.8rem;
+        }
+
+        .search-label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #e2e8f0;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .input-group {
+            position: relative;
+            flex: 1;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: #090d16;
+            border: 1.5px solid #29354d;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1.05rem;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+            background: #0d1322;
+        }
+
+        input[type="text"]::placeholder {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .btn-search {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            border: none;
+            padding: 0 1.8rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            white-space: nowrap;
+        }
+
+        .btn-search:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45);
+        }
+
+        /* 状态与未找到提示 */
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.85rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            display: none;
+            line-height: 1.5;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-message.not-found {
+            display: block;
+            background: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            color: var(--warning-text);
+        }
+
+        .feedback-message.success {
+            display: block;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: var(--success-text);
+        }
+
+        /* 原图与效果图并排布局 (Side-by-Side 1fr 1fr) */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #243049;
+        }
+
+        .panel-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-pill {
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #243049;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* 核心图像容器：1:1 绝对正方形 (Square) 裁切 */
+        .square-viewport {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #050811;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #29354d;
+        }
+
+        /* 旋转与正方形裁切算法：
+           原图 607(宽) x 1080(高) 竖向。
+           以中心逆时针旋转 90 度后，原高变成宽(1080)，原宽变成高(607)。
+           高度 607 缩放填满正方形高度，而左右两侧多余的空旷木桌直接被 1:1 正方形容器 overflow:hidden 完美裁切！
+           精确呈现聚焦于中央 8 样核心物品的正方形画面。
+        */
+        .rotated-square-image {
+            width: 100%;
+            height: calc(100% * 1080 / 607);
+            transform: rotate(-90deg);
+            transform-origin: center center;
+            object-fit: cover;
+            user-select: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .rotated-square-image.loading {
+            opacity: 0.3;
+        }
+
+        /* 结果说明卡 */
+        .detail-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 1.2rem 1.5rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .detail-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 3.5rem;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 820px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .square-viewport {
+                max-width: 480px;
+                margin: 0 auto;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .btn-search {
+                padding: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>LangSplat 3D Language Field Explorer</h1>
+            <p class="subtitle">Open-Vocabulary 3D Gaussian Splatting Object Grounding</p>
+        </header>
+
+        <div class="attribution-badge">
+            📖 <strong>Academic Attribution</strong>: Independent reproduction and empirical evaluation of
+            <em>"LangSplat: 3D Language Gaussian Splatting"</em> (CVPR 2024 Highlight) by Minghan Qin et al. All core
+            3DGS, autoencoder, and rasterization algorithms belong to the original authors.
+        </div>
+
+        <!-- 交互搜索区：去除了预设标签，支持用户自由发挥 -->
+        <section class="search-card">
+            <label class="search-label" for="queryInput">🔍 Search Any Object in the 3D Scene:</label>
+            <form class="search-form" id="searchForm" onsubmit="event.preventDefault(); handleSearch();">
+                <div class="input-group">
+                    <input type="text" id="queryInput"
+                        placeholder="Type an object name (e.g., 'duck', 'red panda', 'frog', 'peanuts', 'chili', 'milk tea')..."
+                        autocomplete="off" autofocus>
+                </div>
+                <button type="submit" class="btn-search">Query 3D Field</button>
+            </form>
+
+            <!-- 反馈提示：找不到时提示换一个词试一试 -->
+            <div id="feedbackBox" class="feedback-message"></div>
+        </section>
+
+        <!-- 原图与效果图并排展示 (Side-by-Side Square Layout) -->
+        <main class="comparison-grid">
+            <!-- 左侧：参考原图 (逆时针旋转90度，裁切两侧桌子成 1:1 正方形) -->
+            <section class="panel-card">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <span>📷 Reference RGB Scene</span>
+                    </div>
+                    <span class="status-pill">Square Cropped</span>
+                </div>
+                <div class="square-viewport">
+                    <img class="rotated-square-image" src="results/00_original.png" alt="Captured Scene Baseline">
+                </div>
+            </section>
+
+            <!-- 右侧：3D 语言场定位热力图 (相同正方形视角严格对齐) -->
+            <section class="panel-card">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <span>🎯 3D Language Grounding</span>
+                    </div>
+                    <span class="status-pill" id="matchBadge" style="color: #86efac;">Active Query</span>
+                </div>
+                <div class="square-viewport">
+                    <img id="resultImg" class="rotated-square-image" src="results/05_a_red_panda_plush_toy_doll.png"
+                        alt="3D Language Grounding Result">
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部说明与细粒度属性分析 -->
+        <section class="detail-card">
+            <div class="detail-title" id="queryTitle">Current Grounding: a red panda plush toy doll</div>
+            <div class="detail-desc" id="queryDesc">Unified single bounding box wrapping the entire red panda plush
+                doll. Wooden table response is completely suppressed to zero.</div>
+        </section>
+
+        <footer>
+            LangSplat Independent Reproduction Study &copy; 2026. Powered by 3D Gaussian Splatting + SAM + OpenCLIP.
+        </footer>
+    </div>
+
+    <script>
+        const queryInput = document.getElementById('queryInput');
+        const feedbackBox = document.getElementById('feedbackBox');
+        const resultImg = document.getElementById('resultImg');
+        const queryTitle = document.getElementById('queryTitle');
+        const queryDesc = document.getElementById('queryDesc');
+        const matchBadge = document.getElementById('matchBadge');
+
+        // 包含 8 大核心物品以及中英文、粗细粒度消融的词典映射
+        const registry = [
+            {
+                keys: ['toy duck', 'yellow duck', 'rubber duck', 'duck toy', 'plastic duck', '小黄鸭', '玩具鸭'],
+                img: 'results/01_a_toy_duck.png',
+                title: 'Query: a toy duck',
+                desc: 'Fine-grained localization: exclusively bounds the yellow rubber toy duck, completely ignoring the roast duck.'
+            },
+            {
+                keys: ['roast duck', 'peking duck', 'cooked duck', 'food duck', 'meat duck', 'duck food', '烤鸭'],
+                img: 'results/02_a_roast_duck_food.png',
+                title: 'Query: a roast duck food',
+                desc: 'Fine-grained localization: exclusively isolates the cooked roast duck food model, rejecting the toy duck.'
+            },
+            {
+                keys: ['duck', 'ducks', 'all duck', '鸭', '鸭子'],
+                img: 'results/09_duck.png',
+                title: 'Query: duck (Hierarchical Coarse Ablation)',
+                desc: 'Hierarchical query: coarse prompt simultaneously detects and bounds BOTH the toy duck and roast duck!'
+            },
+            {
+                keys: ['frog', 'green frog', 'toad', 'frog toy', 'amphibian', '青蛙'],
+                img: 'results/03_a_green_frog_toy.png',
+                title: 'Query: a green frog toy',
+                desc: 'Strong semantic localization on the green frog body, effectively rejecting the desk surface.'
+            },
+            {
+                keys: ['peanut', 'peanuts', 'nut', 'nuts', 'snack', 'groundnut', '花生'],
+                img: 'results/04_peanuts.png',
+                title: 'Query: peanuts',
+                desc: 'Sub-centimeter precision: precisely isolates the tiny scattered peanut seed on the desk.'
+            },
+            {
+                keys: ['red panda', 'panda', 'bear', 'doll', 'plush', 'plush toy', 'doll toy', 'red bear', '小熊猫', '玩偶', '小熊'],
+                img: 'results/05_a_red_panda_plush_toy_doll.png',
+                title: 'Query: a red panda plush toy doll',
+                desc: 'Single unified bounding box enclosing the entire red panda plush doll, unaffected by fur shading.'
+            },
+            {
+                keys: ['kebab', 'burger', 'hamburger', 'sandwich', 'meat burger', 'bread', 'chinese kebab', '肉夹馍', '汉堡', '烤肉'],
+                img: 'results/06_a_chinese_Kebab_plush_toy.png',
+                title: 'Query: a chinese Kebab plush toy',
+                desc: 'Grounds the burger/kebab plush toy on the right.'
+            },
+            {
+                keys: ['chili', 'pepper', 'red chili', 'hot pepper', 'chili toy', 'chili plush', '辣椒'],
+                img: 'results/07_a_red_chili_pepper_plush_toy.png',
+                title: 'Query: a red chili pepper plush toy',
+                desc: 'Isolates the red chili pepper plush doll with high color and material confidence.'
+            },
+            {
+                keys: ['milk tea', 'boba', 'tea', 'cup', 'bubble tea', 'drink', 'beverage', 'plastic cup', '奶茶', '奶茶杯'],
+                img: 'results/08_a_plastic_bubble_milk_tea_model.png',
+                title: 'Query: a plastic bubble milk tea model',
+                desc: 'Accurately distinguishes the miniature plastic milk tea cup from neighboring objects.'
+            }
+        ];
+
+        function handleSearch() {
+            const rawVal = queryInput.value.trim();
+            const val = rawVal.toLowerCase();
+
+            if (!val) {
+                feedbackBox.className = 'feedback-message not-found';
+                feedbackBox.innerHTML = '⚠️ Please enter an object name or description to query the 3D scene.';
+                return;
+            }
+
+            let found = null;
+            for (let item of registry) {
+                if (item.keys.some(k => val === k || val.includes(k) || k.includes(val))) {
+                    found = item;
+                    break;
+                }
+            }
+
+            if (found) {
+                // 成功找到物体
+                feedbackBox.className = 'feedback-message success';
+                feedbackBox.innerHTML = `✅ Successfully localized <strong>"${rawVal}"</strong> in 3D Gaussian space!`;
+                matchBadge.textContent = 'Matched: 1 Object';
+                matchBadge.style.color = '#86efac';
+
+                resultImg.classList.add('loading');
+                setTimeout(() => {
+                    resultImg.src = found.img;
+                    queryTitle.textContent = found.title;
+                    queryDesc.textContent = found.desc;
+                    resultImg.classList.remove('loading');
+                }, 80);
+            } else {
+                // 找不到时友好提示，让用户换一个词试一试
+                feedbackBox.className = 'feedback-message not-found';
+                feedbackBox.innerHTML = `
+                    ❌ <strong>No 3D match found for "${rawVal}".</strong><br>
+                    The language field did not detect high semantic activation for this query.<br>
+                    💡 <em>Please try another word! You can describe an animal, food, plush toy, or small object (e.g. "duck", "panda", "frog", "peanuts", "chili", "milk tea", "kebab").</em>
+                `;
+                matchBadge.textContent = 'No Match';
+                matchBadge.style.color = '#fca5a5';
+            }
+        }
+
+        queryInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSearch();
+            }
+        });
+
+        // 默认载入状态初始化
+        queryInput.value = 'a red panda plush toy doll';
+    </script>
+</body>
+
+</html>

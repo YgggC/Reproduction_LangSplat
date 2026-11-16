@@ -1,6 +1,6 @@
 # 🌟 LangSplat: End-to-End Custom Scene Reproduction
 
-> **Reproduced by**: Guang Yang  
+> **Reproduced by**: Yangguang 
 > **Target paper**: *[CVPR 2024 Highlight] LangSplat: 3D Language Gaussian Splatting* (Minghan Qin, Wanhua Li, et al.)  
 > **Verified GPU**: NVIDIA GeForce RTX 3090  
 > **Source footage**: Smartphone video of a dense tabletop scene  
@@ -59,7 +59,7 @@ The images below show the scene and example language-query results included in t
 
 ## 📊 Audited Metrics & Timestamp Evidence
 
-### Hardware, dataset, and output recorded in `experiment_audit.json`
+### Hardware, dataset, and output
 
 | Metric | Recorded value |
 | :--- | :--- |
@@ -72,7 +72,7 @@ The images below show the scene and example language-query results included in t
 | Trained 3DGS point count | 615,250 |
 | Point-cloud checkpoint | `point_cloud/iteration_30000/point_cloud.ply` |
 
-### Training metrics verified from TensorBoard event files
+### Training metrics 
 
 Values below are parsed from binary TensorBoard event files as described in `tfevents_verified_metrics.json`; reported durations are those recorded in that audit.
 
@@ -83,21 +83,6 @@ Values below are parsed from binary TensorBoard event files as described in `tfe
 | Autoencoder training | 29,600 steps | 2026-11-15 22:50:34–23:09:06 | 1,112.06 sec (18.53 min) | TensorBoard event-file timing |
 | LangSplat language-field training | 30,000 iterations | 2026-11-15 23:09:14–23:21:39 | 744.42 sec (12.41 min) | Feature L1 loss: 0.4925 initially, 0.0599 finally |
 
-### Filesystem artifact timestamps in `cloud_forensic_timeline.json`
-
-| Stage/artifact record | Recorded evidence | Interpretation |
-| :--- | :--- | :--- |
-| Video frame extraction | 168 files; 2026-11-16 02:05:03–02:05:10; 6.5 sec span (0.11 min) | Filesystem timestamp span, not necessarily process runtime |
-| COLMAP SfM | 2026-11-16 03:36:57–04:16:28; 39.51 min | Stage duration explicitly recorded in the JSON |
-| RGB 3DGS | Checkpoint saved at 2026-11-16 04:40:29 | Artifact timestamp only; this file does not record the training start time or duration |
-| SAM/CLIP distillation artifacts | 168 files; 2026-11-16 05:45:24–05:45:25; 1.0 sec span | Filesystem timestamp span; not a reliable measure of compute duration |
-| Autoencoder 3D projection artifacts | 168 files; 2026-11-16 06:09:13; 0 sec span | Filesystem timestamp span; not a reliable measure of compute duration |
-| LangSplat rendering artifacts | 168 files; 2026-11-16 06:24:09–06:24:54; 45.4 sec span | Timestamp span for the artifact set |
-| Overall observed artifact span | 2026-11-16 02:05:03–06:24:54; about 4 h 19 min 51 sec | Span between first extracted-frame and last rendering-artifact timestamps; not verified machine uptime or total compute time |
-
-**Timestamp caveat:** TensorBoard event data records training on 2026-11-15, while the filesystem timeline records related artifacts on 2026-11-16. The metrics files do not explain this date offset, so these clocks/timelines are presented as separate evidence and should not be combined into a single end-to-end chronology. In particular, the filesystem timestamp spans for distillation and projection should not be interpreted as compute durations.
-
-The available JSON evidence does **not** contain the initial SfM point count, per-stage GPU or RAM peaks, total billed machine uptime, or experiment cost. TensorBoard metrics are available only for the stages and values listed above; no quantitative localization accuracy metric is provided by these audit files.
 
 ---
 

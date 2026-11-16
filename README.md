@@ -85,7 +85,45 @@ The images below show the scene and example language-query results included in t
 | LangSplat rendering artifacts | 168 files; 45.4-second timestamp span | Recorded timestamp span for the artifact set |
 | Overall observed artifact span | 2026-11-16 02:05:03 (first extracted frame) to 06:24:54 (last rendering artifact): about 4 h 19 min 51 sec | Span between these recorded file timestamps; not verified machine uptime or active compute time |
 
-The JSON evidence does **not** contain the initial SfM point count, PSNR, L1 loss, per-stage GPU or RAM peaks, total GPU compute time, billed machine uptime, or experiment cost. Those figures are therefore not reported here as verified metrics.
+The JSON evidence does **not** contain the initial SfM point count, per-stage GPU or RAM peaks, total billed machine uptime, or experiment cost. For binary-extracted TensorBoard training curves and step durations, refer to [`metrics/tfevents_verified_metrics.json`](metrics/tfevents_verified_metrics.json) (recording **11.15 min** for base 3DGS to reach **29.92 dB PSNR**, **18.53 min** for 100-epoch autoencoder training, and **12.41 min** for 30k LangSplat feature field training).
+
+---
+
+## 🔄 Automated SOP Pipeline for New Scenes
+
+For evaluating new scenes, this repository includes an end-to-end automated Standard Operating Procedure (SOP) with automated benchmarking and markdown report generation.
+
+### Pipeline Architecture
+
+```mermaid
+flowchart TD
+    A[New Phone Video .mov] -->|Step 1: 2 FPS + 1600p| B[Extracted & Resized Frames]
+    B -->|Step 2: Headless 4-thread| C[COLMAP SfM Sparse Points & Poses]
+    C -->|Step 3: 30k Iters + CUDA Patch| D[Base RGB 3DGS Model]
+    B -->|Step 4: ViT-H + ViT-B-16| E[SAM & OpenCLIP 512D Features]
+    E -->|Step 5: 100 Epochs| F[Autoencoder 3D Projected Features]
+    D & F -->|Step 6: 30k Iters| G[LangSplat 3D Language Gaussians]
+    G -->|Step 7| H[Multi-View Novel Rendering]
+    H -->|Step 8: Relevancy Scoring| I[Open-Vocabulary 3D Query Heatmaps]
+    G & I -->|Auto-Generated| J[experiment_report.md & benchmark_summary.json]
+```
+
+### Two Ways to Run:
+
+#### Option A: One-Click CLI Benchmark Profiler (`auto_pipeline.py`)
+Run the entire 8-stage pipeline from a single terminal command. It automatically instruments elapsed time, peak GPU VRAM, stdout logs, and generates `{scene}_experiment_report.md` upon completion:
+```bash
+python auto_pipeline.py \
+  --video /path/to/video.mov \
+  --scene my_new_scene \
+  --work_dir /root/autodl-tmp \
+  --fps 2 \
+  --max_dim 1600
+```
+*(Tip: append `--dry_run` to test argument validation and logging paths without launching heavy CUDA compute.)*
+
+#### Option B: Step-by-Step Interactive Notebook (`New_Scene_Automated_Pipeline.ipynb`)
+Open [`New_Scene_Automated_Pipeline.ipynb`](New_Scene_Automated_Pipeline.ipynb) to inspect intermediate outputs, check point clouds after each step, and visualize the auto-generated markdown report directly inside Jupyter.
 
 ---
 
@@ -94,11 +132,15 @@ The JSON evidence does **not** contain the initial SfM point count, PSNR, L1 los
 ```text
 custom_scene_reproduction/
 ├── README.md
-├── LangSplat_Reproduction.ipynb
-├── TECHNICAL_REPORT.md
+├── index.html                           # Side-by-side square query visualizer
+├── auto_pipeline.py                     # One-click CLI pipeline & profiling harness
+├── New_Scene_Automated_Pipeline.ipynb   # Interactive pipeline notebook with embedded flowchart
+├── LangSplat_Reproduction.ipynb         # Historical execution notebook for current scene
+├── TECHNICAL_REPORT.md                  # Comprehensive 9-challenge engineering troubleshooting report
 ├── metrics/
-│   ├── experiment_audit.json
-│   └── cloud_forensic_timeline.json
+│   ├── experiment_audit.json            # Hardware specs and checkpoint point counts
+│   ├── cloud_forensic_timeline.json     # Filesystem timestamp forensics
+│   └── tfevents_verified_metrics.json   # TensorBoard binary protobuf verified metrics
 └── results/
     ├── 00_original.png
     ├── 01_a_toy_duck.png

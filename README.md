@@ -86,6 +86,21 @@ Values below are parsed from binary TensorBoard event files as described in `tfe
 
 ---
 
+## 🧠 LangSplat Method Architecture
+
+Below is the architectural structure of the LangSplat methodology (referenced from [Qin et al., arXiv:2312.16084](https://arxiv.org/abs/2312.16084)), illustrating the 4 core stages:
+
+1. **SAM-Guided Hierarchical 2D Semantic Distillation**: Prompt-free $32 \times 32$ grid prompts extract sub-part ($s$), part ($p$), and whole ($w$) object masks, eliminating 3D boundary ambiguity.
+2. **Scene-Wise Language Autoencoder**: Compresses 512D CLIP vectors into a 3D latent space ($170.7\times$ memory reduction), avoiding CUDA memory overflow.
+3. **3D Language Gaussian Splatting**: Two-stage decoupled optimization (Stage 1 geometry + Stage 2 language fields) rendered via differentiable tile-based splatting at $>100$ FPS.
+4. **Open-Vocabulary 3D Querying & Canonical Relevancy**: Real-time ($<5\text{ ms}$) cosine similarity normalized against negative background priors.
+
+<p align="center">
+  <img src="assets/langsplat_method_architecture.svg" width="100%" alt="LangSplat Method Architecture"/>
+</p>
+
+---
+
 ## 🔄 Automated SOP Pipeline for New Scenes
 
 For evaluating new scenes, this repository includes an end-to-end automated Standard Operating Procedure (SOP) with automated benchmarking and markdown report generation.
@@ -136,6 +151,8 @@ custom_scene_reproduction/
 ├── New_Scene_Automated_Pipeline.ipynb   # Interactive pipeline notebook with embedded flowchart
 ├── LangSplat_Reproduction.ipynb         # Historical execution notebook for current scene
 ├── TECHNICAL_REPORT.md                  # Engineering troubleshooting report
+├── assets/
+│   └── langsplat_method_architecture.svg# Vector SVG method architecture diagram
 ├── metrics/
 │   ├── experiment_audit.json            # Hardware specs and checkpoint point counts
 │   ├── cloud_forensic_timeline.json     # Filesystem timestamp forensics

@@ -1,0 +1,42 @@
+{
+  "source_description": "Extracted directly from binary TensorBoard event files (tfevents) using protobuf record parsing",
+  "rgb_3dgs_training": {
+    "tfevent_file": "events.out.tfevents.1794774556.autodl-container-a7914cad41-e9d4cbc5.47102.0",
+    "total_iterations": 30000,
+    "start_time_iso": "2026-11-15 21:29:16",
+    "end_time_iso": "2026-11-15 21:40:25",
+    "duration_seconds": 668.86,
+    "duration_minutes": 11.15,
+    "initial_l1_loss": 0.2045,
+    "final_l1_loss": 0.0188,
+    "intermediate_psnr_7000_iters": 28.3971,
+    "final_psnr_30000_iters": 29.9217,
+    "final_viewpoint_l1_loss": 0.0176
+  },
+  "sam_openclip_distillation": {
+    "derivation_method": "Wall-clock gap between RGB 3DGS completion and Autoencoder initialization",
+    "window_start_time": "2026-11-15 21:40:25",
+    "window_end_time": "2026-11-15 22:50:34",
+    "window_span_minutes": 70.15,
+    "estimated_compute_time_minutes": 63.02,
+    "basis": "168 images processed at ~22.51 seconds/image (tqdm measured duration: ~3781 seconds)"
+  },
+  "autoencoder_training": {
+    "tfevent_file": "events.out.tfevents.1794779434.autodl-container-a7914cad41-e9d4cbc5.49363.0",
+    "total_training_steps": 29600,
+    "start_time_iso": "2026-11-15 22:50:34",
+    "end_time_iso": "2026-11-15 23:09:06",
+    "duration_seconds": 1112.06,
+    "duration_minutes": 18.53
+  },
+  "langsplat_language_field_training": {
+    "tfevent_file": "events.out.tfevents.1794780554.autodl-container-a7914cad41-e9d4cbc5.162106.0",
+    "total_iterations": 30000,
+    "start_time_iso": "2026-11-15 23:09:14",
+    "end_time_iso": "2026-11-15 23:21:39",
+    "duration_seconds": 744.42,
+    "duration_minutes": 12.41,
+    "initial_feature_l1_loss": 0.4925,
+    "final_feature_l1_loss": 0.0599
+  }
+}

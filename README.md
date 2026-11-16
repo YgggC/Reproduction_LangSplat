@@ -4,7 +4,9 @@
 > **Target paper**: *[CVPR 2024 Highlight] LangSplat: 3D Language Gaussian Splatting* (Minghan Qin, Wanhua Li, et al.)  
 > **Verified GPU**: NVIDIA GeForce RTX 3090  
 > **Source footage**: Smartphone video of a dense tabletop scene  
-> **Evidence note**: Hardware and output figures below are taken from [`metrics/experiment_audit.json`](metrics/experiment_audit.json); artifact timestamps and stage records are taken from [`metrics/cloud_forensic_timeline.json`](metrics/cloud_forensic_timeline.json). These JSON files do not establish total cloud cost, full machine uptime, per-stage GPU/RAM usage, or image-quality scores.
+> **Evidence note**: Hardware and output figures below are taken from [`metrics/experiment_audit.json`](metrics/experiment_audit.json); artifact timestamps and stage records are taken from [`metrics/cloud_forensic_timeline.json`](metrics/cloud_forensic_timeline.json). These JSON files do not establish total cloud cost, full machine uptime, per-stage GPU/RAM usage, or image-quality scores.  
+> 🌐 **Interactive Viewer**: Launch [`index.html`](index.html) in any browser for an interactive, side-by-side square grounding explorer.
+
 
 This directory contains the reproduction materials, audit records, and open-vocabulary 3D querying results from a custom smartphone-captured scene.
 

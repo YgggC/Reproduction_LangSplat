@@ -1,424 +1,398 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 960" width="100%" height="100%" style="background:#0b0f19; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%" style="background:#ffffff; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
   <defs>
-    <!-- Gradients -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0f19"/>
-      <stop offset="100%" stop-color="#111827"/>
+    <!-- Blue & White Theme Gradients & Filters -->
+    <linearGradient id="primaryBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f0f7ff"/>
     </linearGradient>
 
-    <linearGradient id="gradPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.08"/>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
     </linearGradient>
 
-    <linearGradient id="gradGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#059669" stop-opacity="0.08"/>
+    <linearGradient id="softBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
     </linearGradient>
 
-    <linearGradient id="gradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.08"/>
-    </linearGradient>
-
-    <linearGradient id="gradRose" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#e11d48" stop-opacity="0.08"/>
-    </linearGradient>
-
-    <linearGradient id="badgePurple" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#6366f1"/>
-    </linearGradient>
-    <linearGradient id="badgeGreen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#14b8a6"/>
-    </linearGradient>
-    <linearGradient id="badgeBlue" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284c7"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="badgeRose" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f43f5e"/>
-      <stop offset="100%" stop-color="#fb7185"/>
-    </linearGradient>
-
-    <!-- Filters -->
-    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/>
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f294a" flood-opacity="0.06"/>
     </filter>
-    <filter id="glowPurple" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#a855f7" flood-opacity="0.5"/>
+
+    <filter id="cardShadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1e3a8a" flood-opacity="0.05"/>
     </filter>
 
     <!-- Marker Arrows -->
     <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
     </marker>
-    <marker id="arrowPurple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#93c5fd"/>
     </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
-    </marker>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
-    </marker>
-    <marker id="arrowRose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    <marker id="arrowDash" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
     </marker>
   </defs>
 
-  <!-- Background Canvas -->
-  <rect width="1480" height="960" fill="url(#bgGrad)"/>
-  
-  <!-- Subtle Grid Lines -->
-  <g stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4 8" opacity="0.4">
-    <line x1="0" y1="120" x2="1480" y2="120"/>
-    <line x1="0" y1="520" x2="1480" y2="520"/>
-    <line x1="740" y1="120" x2="740" y2="960"/>
-  </g>
+  <!-- Canvas Background -->
+  <rect width="1280" height="720" fill="#ffffff"/>
 
-  <!-- Header Section -->
-  <g id="header">
-    <rect x="40" y="24" width="1400" height="76" rx="12" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="1"/>
-    <text x="65" y="60" fill="#f8fafc" font-size="22" font-weight="700" letter-spacing="0.5">LangSplat: 3D Language Gaussian Splatting — Method Architecture</text>
-    <text x="65" y="82" fill="#94a3b8" font-size="13">Technical Workflow Diagram: Multi-Scale SAM Distillation, Scene-Wise Autoencoder, 3DGS Language Splatting &amp; Open-Vocab Querying (CVPR 2024 Highlight)</text>
-    <rect x="1270" y="44" width="145" height="28" rx="14" fill="#a855f7" fill-opacity="0.15" stroke="#a855f7" stroke-width="1"/>
-    <text x="1342" y="62" fill="#d8b4fe" font-size="11" font-weight="600" text-anchor="middle">arXiv:2312.16084</text>
+  <!-- Top Title Bar -->
+  <g id="titleBar" transform="translate(40, 20)">
+    <text x="0" y="28" fill="#0f294a" font-size="20" font-weight="800" letter-spacing="0.3">LangSplat: 3D Language Gaussian Splatting</text>
+    <text x="0" y="48" fill="#64748b" font-size="12" font-weight="500">Method Architecture • Qin et al. (CVPR 2024 Highlight)</text>
+    <rect x="1080" y="10" width="120" height="26" rx="13" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="1140" y="27" fill="#1d4ed8" font-size="11" font-weight="700" text-anchor="middle">arXiv:2312.16084</text>
   </g>
 
   <!-- ========================================================================= -->
-  <!-- SECTION A: SAM-Guided Hierarchical 2D Language Features (Top-Left) -->
+  <!-- MODULE 1: 2D Multi-Scale Semantic Distillation (Top-Left) -->
   <!-- ========================================================================= -->
-  <g id="sectionA" transform="translate(40, 120)">
-    <rect width="680" height="380" rx="16" fill="url(#gradPurple)" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.4" filter="url(#shadow)"/>
+  <g id="module1" transform="translate(40, 85)">
+    <!-- Main Container -->
+    <rect width="580" height="280" rx="12" fill="url(#cardGrad)" stroke="#bfdbfe" stroke-width="1.2" filter="url(#cardShadow)"/>
     
-    <!-- Title Badge -->
-    <rect x="20" y="16" width="310" height="28" rx="14" fill="url(#badgePurple)"/>
-    <text x="175" y="34" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">A. SAM-Guided Hierarchical 2D Distillation</text>
-    <text x="655" y="34" fill="#a5b4fc" font-size="12" font-weight="600" text-anchor="end">Resolving 3D Point Ambiguity</text>
+    <!-- Stage Label Badge -->
+    <rect x="18" y="14" width="190" height="24" rx="12" fill="url(#primaryBlue)"/>
+    <text x="113" y="30" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">1. SAM Hierarchical Distillation</text>
+    <text x="560" y="30" fill="#2563eb" font-size="11" font-weight="600" text-anchor="end">2D Ambiguity Removal</text>
 
-    <!-- 1. Multi-view Image -->
-    <g transform="translate(25, 70)">
-      <rect width="110" height="120" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-      <rect x="8" y="8" width="94" height="80" rx="4" fill="#0f172a"/>
-      <!-- Small Desk graphic -->
-      <path d="M 20 65 L 90 65 L 85 75 L 15 75 Z" fill="#334155"/>
-      <circle cx="35" cy="50" r="10" fill="#f59e0b" opacity="0.8"/>
-      <circle cx="65" cy="45" r="12" fill="#ef4444" opacity="0.8"/>
-      <rect x="42" y="35" width="14" height="18" rx="2" fill="#10b981" opacity="0.8"/>
-      <text x="55" y="105" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="middle">Input View</text>
-      <text x="55" y="117" fill="#94a3b8" font-size="9" text-anchor="middle">I_k ∈ R^(H×W×3)</text>
+    <!-- Sub-Block: Input Image -->
+    <g transform="translate(25, 60)">
+      <rect width="85" height="105" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#softShadow)"/>
+      <rect x="8" y="8" width="69" height="65" rx="4" fill="#f0f7ff"/>
+      <!-- Simplified item shapes -->
+      <circle cx="28" cy="40" r="10" fill="#60a5fa" opacity="0.8"/>
+      <rect x="42" y="35" width="22" height="18" rx="3" fill="#2563eb" opacity="0.8"/>
+      <ellipse cx="40" cy="58" rx="18" ry="6" fill="#93c5fd" opacity="0.5"/>
+      <text x="42" y="88" fill="#0f294a" font-size="10.5" font-weight="700" text-anchor="middle">Input View</text>
+      <text x="42" y="99" fill="#64748b" font-size="9" text-anchor="middle">I_k ∈ ℝ^(H×W×3)</text>
     </g>
 
-    <!-- Arrow to SAM -->
-    <path d="M 140 130 L 175 130" stroke="#a855f7" stroke-width="2" marker-end="url(#arrowPurple)"/>
+    <!-- Arrow -->
+    <path d="M 120 112 L 145 112" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
 
-    <!-- 2. SAM ViT-H Segmenter -->
-    <g transform="translate(180, 60)">
-      <rect width="140" height="140" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
-      <rect x="15" y="12" width="110" height="24" rx="12" fill="#4338ca"/>
-      <text x="70" y="28" fill="#e0e7ff" font-size="12" font-weight="700" text-anchor="middle">SAM (ViT-H)</text>
-      <text x="70" y="52" fill="#c7d2fe" font-size="10" text-anchor="middle">32×32 Grid Prompts</text>
-      <line x1="15" y1="62" x2="125" y2="62" stroke="#4338ca" stroke-width="1"/>
-      <!-- Multi-scale Hierarchy labels -->
-      <rect x="12" y="72" width="116" height="18" rx="4" fill="#312e81"/>
-      <text x="70" y="85" fill="#a5b4fc" font-size="9.5" text-anchor="middle">Level 1: Sub-part (s)</text>
-      <rect x="12" y="93" width="116" height="18" rx="4" fill="#312e81"/>
-      <text x="70" y="106" fill="#a5b4fc" font-size="9.5" text-anchor="middle">Level 2: Part (p)</text>
-      <rect x="12" y="114" width="116" height="18" rx="4" fill="#312e81"/>
-      <text x="70" y="127" fill="#a5b4fc" font-size="9.5" text-anchor="middle">Level 3: Whole (w)</text>
-    </g>
-
-    <!-- Arrow to Masked Tiles -->
-    <path d="M 325 130 L 355 130" stroke="#a855f7" stroke-width="2" marker-end="url(#arrowPurple)"/>
-
-    <!-- 3. Mask-Cropped Objects -->
-    <g transform="translate(360, 65)">
-      <rect width="115" height="130" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-      <text x="57" y="20" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle">Masked Crops</text>
-      <!-- 3 nested mask levels -->
-      <g transform="translate(10, 30)">
-        <rect width="95" height="26" rx="4" fill="#0f172a" stroke="#6366f1" stroke-width="0.8"/>
-        <circle cx="22" cy="13" r="7" fill="#f59e0b"/>
-        <text x="60" y="17" fill="#e2e8f0" font-size="9.5">M_i^s (Beak)</text>
+    <!-- Sub-Block: SAM (ViT-H) Grid -->
+    <g transform="translate(150, 50)">
+      <rect width="125" height="125" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" filter="url(#softShadow)"/>
+      <rect x="12" y="10" width="101" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="62" y="25" fill="#1e40af" font-size="11" font-weight="700" text-anchor="middle">SAM (ViT-H)</text>
+      
+      <!-- 3 Tier Levels -->
+      <g transform="translate(10, 40)">
+        <rect width="105" height="22" rx="4" fill="#f8fafc" stroke="#bfdbfe" stroke-width="0.8"/>
+        <circle cx="16" cy="11" r="5" fill="#3b82f6"/>
+        <text x="28" y="15" fill="#1e3a8a" font-size="9.5" font-weight="600">Sub-part (s)</text>
       </g>
-      <g transform="translate(10, 60)">
-        <rect width="95" height="26" rx="4" fill="#0f172a" stroke="#6366f1" stroke-width="0.8"/>
-        <circle cx="22" cy="13" r="8" fill="#ef4444"/>
-        <text x="60" y="17" fill="#e2e8f0" font-size="9.5">M_i^p (Head)</text>
+      <g transform="translate(10, 66)">
+        <rect width="105" height="22" rx="4" fill="#f8fafc" stroke="#bfdbfe" stroke-width="0.8"/>
+        <circle cx="16" cy="11" r="6" fill="#2563eb"/>
+        <text x="28" y="15" fill="#1e3a8a" font-size="9.5" font-weight="600">Part (p)</text>
       </g>
-      <g transform="translate(10, 90)">
-        <rect width="95" height="26" rx="4" fill="#0f172a" stroke="#6366f1" stroke-width="0.8"/>
-        <ellipse cx="22" cy="13" rx="10" ry="8" fill="#10b981"/>
-        <text x="60" y="17" fill="#e2e8f0" font-size="9.5">M_i^w (Duck)</text>
+      <g transform="translate(10, 92)">
+        <rect width="105" height="22" rx="4" fill="#f8fafc" stroke="#bfdbfe" stroke-width="0.8"/>
+        <circle cx="16" cy="11" r="7" fill="#1d4ed8"/>
+        <text x="28" y="15" fill="#1e3a8a" font-size="9.5" font-weight="600">Whole (w)</text>
       </g>
     </g>
 
-    <!-- Arrow to CLIP -->
-    <path d="M 480 130 L 510 130" stroke="#a855f7" stroke-width="2" marker-end="url(#arrowPurple)"/>
+    <!-- Arrow -->
+    <path d="M 285 112 L 310 112" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
 
-    <!-- 4. OpenCLIP Image Encoder -->
-    <g transform="translate(515, 60)">
-      <rect width="145" height="140" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
-      <rect x="15" y="12" width="115" height="24" rx="12" fill="#4338ca"/>
-      <text x="72" y="28" fill="#e0e7ff" font-size="12" font-weight="700" text-anchor="middle">CLIP (ViT-B-16)</text>
-      <text x="72" y="52" fill="#c7d2fe" font-size="10" text-anchor="middle">Image Encoder Φ_img</text>
-      <line x1="15" y1="62" x2="130" y2="62" stroke="#4338ca" stroke-width="1"/>
-      <text x="72" y="80" fill="#94a3b8" font-size="9.5" text-anchor="middle">Mask Pooling &amp; Crop</text>
-      <rect x="12" y="94" width="121" height="34" rx="6" fill="#312e81"/>
-      <text x="72" y="108" fill="#fbbf24" font-size="10" font-weight="600" text-anchor="middle">High-Dim Embeddings</text>
-      <text x="72" y="122" fill="#fde68a" font-size="9.5" font-family="monospace" text-anchor="middle">F ∈ R^(H×W×512)</text>
+    <!-- Sub-Block: Mask Crops -->
+    <g transform="translate(315, 60)">
+      <rect width="90" height="105" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#softShadow)"/>
+      <text x="45" y="18" fill="#0f294a" font-size="10.5" font-weight="700" text-anchor="middle">Mask Crops</text>
+      <g transform="translate(10, 26)">
+        <rect width="70" height="20" rx="3" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.8"/>
+        <text x="35" y="14" fill="#1e40af" font-size="9" text-anchor="middle">M_i^s (fine)</text>
+      </g>
+      <g transform="translate(10, 50)">
+        <rect width="70" height="20" rx="3" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.8"/>
+        <text x="35" y="14" fill="#1e40af" font-size="9" text-anchor="middle">M_i^p (mid)</text>
+      </g>
+      <g transform="translate(10, 74)">
+        <rect width="70" height="20" rx="3" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.8"/>
+        <text x="35" y="14" fill="#1e40af" font-size="9" text-anchor="middle">M_i^w (whole)</text>
+      </g>
     </g>
 
-    <!-- Bottom Equation Box -->
-    <g transform="translate(25, 230)">
-      <rect width="630" height="125" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-      <text x="20" y="26" fill="#a5b4fc" font-size="12" font-weight="700">Hierarchical Semantic Formulation (Multi-Level Resolution):</text>
-      <text x="20" y="52" fill="#e2e8f0" font-size="11.5" font-family="monospace">• Level l ∈ {sub-part (s), part (p), whole (w)} resolves cross-scale ambiguities.</text>
-      <text x="20" y="74" fill="#e2e8f0" font-size="11.5" font-family="monospace">• Segment mask M_i^l isolates foreground object prior to CLIP encoding.</text>
-      <text x="20" y="96" fill="#e2e8f0" font-size="11.5" font-family="monospace">• Eliminates boundary blur &amp; semantic fog without extra DINO regularizers.</text>
-      <text x="20" y="116" fill="#94a3b8" font-size="10.5">Reference in Code: <tspan fill="#38bdf8">preprocess.py</tspan> — <tspan font-family="monospace">_embed_clip_sam_tiles(mode=['s','m','l'])</tspan></text>
-    </g>
-  </g>
+    <!-- Arrow -->
+    <path d="M 415 112 L 440 112" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
 
-  <!-- ========================================================================= -->
-  <!-- SECTION B: Scene-Wise Language Autoencoder (Top-Right) -->
-  <!-- ========================================================================= -->
-  <g id="sectionB" transform="translate(760, 120)">
-    <rect width="680" height="380" rx="16" fill="url(#gradGreen)" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.4" filter="url(#shadow)"/>
-    
-    <!-- Title Badge -->
-    <rect x="20" y="16" width="310" height="28" rx="14" fill="url(#badgeGreen)"/>
-    <text x="175" y="34" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">B. Scene-Wise Language Autoencoder</text>
-    <text x="655" y="34" fill="#6ee7b7" font-size="12" font-weight="600" text-anchor="end">170× Memory Reduction (512D → 3D)</text>
-
-    <!-- 1. Input High-Dim Feature -->
-    <g transform="translate(25, 75)">
-      <rect width="105" height="110" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-      <rect x="10" y="12" width="85" height="45" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="0.8"/>
-      <text x="52" y="32" fill="#fbbf24" font-size="11" font-weight="600" text-anchor="middle">CLIP Feat</text>
-      <text x="52" y="48" fill="#fde68a" font-size="9" font-family="monospace" text-anchor="middle">512 Dim</text>
-      <text x="52" y="78" fill="#94a3b8" font-size="10" text-anchor="middle">High Memory</text>
-      <text x="52" y="93" fill="#ef4444" font-size="9.5" font-weight="600" text-anchor="middle">~1.26 GB/scene</text>
+    <!-- Sub-Block: CLIP Encoder -->
+    <g transform="translate(445, 55)">
+      <rect width="115" height="115" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" filter="url(#softShadow)"/>
+      <rect x="12" y="10" width="91" height="22" rx="11" fill="url(#primaryBlue)"/>
+      <text x="57" y="25" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">CLIP (ViT-B)</text>
+      <text x="57" y="48" fill="#64748b" font-size="9.5" text-anchor="middle">Image Enc Φ_img</text>
+      
+      <rect x="10" y="60" width="95" height="42" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="57" y="78" fill="#1e3a8a" font-size="10" font-weight="700" text-anchor="middle">CLIP Embedding</text>
+      <text x="57" y="93" fill="#2563eb" font-size="10" font-weight="800" text-anchor="middle">F ∈ ℝ^(512)</text>
     </g>
 
-    <!-- Arrow to Encoder -->
-    <path d="M 135 130 L 165 130" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
-
-    <!-- 2. Encoder E -->
-    <g transform="translate(170, 60)">
-      <polygon points="0,15 110,40 110,100 0,125" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
-      <text x="55" y="65" fill="#ecfdf5" font-size="13" font-weight="700" text-anchor="middle">Encoder E</text>
-      <text x="55" y="82" fill="#a7f3d0" font-size="9.5" text-anchor="middle">512→256→64→3</text>
-    </g>
-
-    <!-- Arrow to Latent -->
-    <path d="M 285 130 L 320 130" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
-
-    <!-- 3. Compressed Latent Space (3D) -->
-    <g transform="translate(325, 65)">
-      <rect width="115" height="130" rx="10" fill="#022c22" stroke="#10b981" stroke-width="2" filter="url(#glowPurple)"/>
-      <circle cx="57" cy="38" r="18" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="1"/>
-      <text x="57" y="42" fill="#34d399" font-size="14" font-weight="800" text-anchor="middle">3D</text>
-      <text x="57" y="74" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">Compact Latent</text>
-      <text x="57" y="90" fill="#6ee7b7" font-size="9.5" font-family="monospace" text-anchor="middle">l ∈ R^(H×W×3)</text>
-      <rect x="10" y="100" width="95" height="18" rx="4" fill="#065f46"/>
-      <text x="57" y="113" fill="#d1fae5" font-size="9" font-weight="600" text-anchor="middle">L2 Normalized</text>
-    </g>
-
-    <!-- Arrow to Decoder -->
-    <path d="M 445 130 L 480 130" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
-
-    <!-- 4. Decoder D -->
-    <g transform="translate(485, 60)">
-      <polygon points="0,40 110,15 110,125 0,100" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
-      <text x="55" y="65" fill="#ecfdf5" font-size="13" font-weight="700" text-anchor="middle">Decoder D</text>
-      <text x="55" y="82" fill="#a7f3d0" font-size="9.5" text-anchor="middle">3→16→128→512</text>
-    </g>
-
-    <!-- Arrow to Output -->
-    <path d="M 600 130 L 625 130" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
-
-    <!-- 5. Reconstructed Feature -->
-    <g transform="translate(630, 85)">
-      <circle cx="15" cy="45" r="14" fill="#1e293b" stroke="#34d399" stroke-width="1"/>
-      <text x="15" y="49" fill="#a7f3d0" font-size="10" font-weight="700" text-anchor="middle">F̂</text>
-      <text x="15" y="70" fill="#6ee7b7" font-size="8.5" text-anchor="middle">512D</text>
-    </g>
-
-    <!-- Autoencoder Loss Function Box -->
-    <g transform="translate(25, 230)">
-      <rect width="630" height="125" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-      <text x="20" y="26" fill="#6ee7b7" font-size="12" font-weight="700">Autoencoder Objective &amp; Loss Formulation:</text>
-      <text x="20" y="52" fill="#f8fafc" font-size="12" font-family="monospace">L_ae = L_2( F̂, F ) + λ_cos · ( 1 - cos( F̂, F ) )</text>
-      <text x="20" y="75" fill="#cbd5e1" font-size="11">• <tspan fill="#34d399" font-weight="600">L_2 Mean Squared Error:</tspan> Reconstructs feature energy &amp; absolute magnitudes.</text>
-      <text x="20" y="95" fill="#cbd5e1" font-size="11">• <tspan fill="#34d399" font-weight="600">Cosine Distance Loss (λ=0.001):</tspan> Preserves angular directional alignment in CLIP space.</text>
-      <text x="20" y="116" fill="#94a3b8" font-size="10.5">Reference in Code: <tspan fill="#38bdf8">autoencoder/model.py</tspan> &amp; <tspan fill="#38bdf8">autoencoder/train.py</tspan></text>
+    <!-- Keyword Summary Footer -->
+    <rect x="25" y="195" width="530" height="65" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <g transform="translate(40, 215)">
+      <circle cx="0" cy="0" r="3" fill="#2563eb"/>
+      <text x="10" y="4" fill="#1e3a8a" font-size="11" font-weight="600">Hierarchy Levels: <tspan fill="#64748b" font-weight="400">Sub-part (s), Part (p), Whole (w) eliminates scale ambiguity.</tspan></text>
+      <circle cx="0" cy="22" r="3" fill="#2563eb"/>
+      <text x="10" y="26" fill="#1e3a8a" font-size="11" font-weight="600">Sharp Boundaries: <tspan fill="#64748b" font-weight="400">Masked foreground crops prevent 3D semantic bleeding.</tspan></text>
     </g>
   </g>
 
-  <!-- Connective Data Flow Arrow: 2D Features -> 3D Training -->
-  <path d="M 400 500 L 400 535 L 200 535 L 200 560" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#arrowPurple)"/>
-  <text x="300" y="528" fill="#a5b4fc" font-size="11" font-weight="600" text-anchor="middle">Ground Truth Compressed 3D Latent Maps: L_gt = E(F)</text>
-
   <!-- ========================================================================= -->
-  <!-- SECTION C: 3D Language Gaussian Splatting & Tile Rasterizer (Bottom-Left) -->
+  <!-- MODULE 2: Scene-Wise Language Autoencoder (Top-Right) -->
   <!-- ========================================================================= -->
-  <g id="sectionC" transform="translate(40, 550)">
-    <rect width="680" height="370" rx="16" fill="url(#gradBlue)" stroke="#0284c7" stroke-width="1.5" stroke-opacity="0.4" filter="url(#shadow)"/>
+  <g id="module2" transform="translate(660, 85)">
+    <!-- Main Container -->
+    <rect width="580" height="280" rx="12" fill="url(#cardGrad)" stroke="#bfdbfe" stroke-width="1.2" filter="url(#cardShadow)"/>
     
-    <!-- Title Badge -->
-    <rect x="20" y="16" width="320" height="28" rx="14" fill="url(#badgeBlue)"/>
-    <text x="180" y="34" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">C. 3D Language Gaussians &amp; Splatting</text>
-    <text x="655" y="34" fill="#7dd3fc" font-size="12" font-weight="600" text-anchor="end">Differentiable Point Splatting</text>
+    <!-- Stage Label Badge -->
+    <rect x="18" y="14" width="200" height="24" rx="12" fill="url(#primaryBlue)"/>
+    <text x="118" y="30" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">2. Scene-Wise Autoencoder</text>
+    <text x="560" y="30" fill="#2563eb" font-size="11" font-weight="600" text-anchor="end">170× Compression (512D → 3D)</text>
 
-    <!-- 1. 3D Gaussian Representation -->
+    <!-- Sub-Block: 512D Input -->
     <g transform="translate(25, 65)">
-      <rect width="180" height="150" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
-      <text x="90" y="24" fill="#f0f9ff" font-size="12" font-weight="700" text-anchor="middle">3D Gaussian Primitive G_i</text>
-      <line x1="15" y1="34" x2="165" y2="34" stroke="#0284c7" stroke-width="1"/>
-      
-      <!-- Spatial Parameters (Frozen in Phase 2) -->
-      <g transform="translate(15, 45)">
-        <rect width="150" height="42" rx="4" fill="#082f49"/>
-        <text x="10" y="18" fill="#93c5fd" font-size="10" font-weight="600">Geometry &amp; Radiance:</text>
-        <text x="10" y="33" fill="#e0f2fe" font-size="9.5" font-family="monospace">μ_i (xyz), Σ_i (rot/scale), α_i, c_i</text>
-      </g>
-      
-      <!-- Language Features (Optimized in Phase 2) -->
-      <g transform="translate(15, 95)">
-        <rect width="150" height="45" rx="4" fill="#0369a1" stroke="#38bdf8" stroke-width="0.8"/>
-        <text x="10" y="18" fill="#fed7aa" font-size="10" font-weight="700">★ 3D Language Latents:</text>
-        <text x="10" y="33" fill="#ffffff" font-size="9.5" font-family="monospace">f_i^s, f_i^p, f_i^w ∈ R^3</text>
-      </g>
+      <rect width="75" height="95" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#softShadow)"/>
+      <text x="37" y="25" fill="#64748b" font-size="9" text-anchor="middle">Input Feat</text>
+      <rect x="10" y="35" width="55" height="26" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="37" y="52" fill="#1d4ed8" font-size="11" font-weight="800" text-anchor="middle">512D</text>
+      <text x="37" y="80" fill="#ef4444" font-size="8.5" font-weight="600" text-anchor="middle">OOM Risk</text>
     </g>
 
-    <!-- Arrow to Splatting Engine -->
-    <path d="M 215 140 L 255 140" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <!-- Arrow -->
+    <path d="M 105 112 L 130 112" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
 
-    <!-- 2. Tile-based Rasterization -->
-    <g transform="translate(260, 60)">
-      <rect width="190" height="160" rx="10" fill="#082f49" stroke="#0ea5e9" stroke-width="1.5"/>
-      <rect x="25" y="12" width="140" height="24" rx="12" fill="#0284c7"/>
-      <text x="95" y="28" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">Tile-based Splatting</text>
-      
-      <!-- Visual Ellipses representing splats -->
-      <g transform="translate(25, 45)">
-        <ellipse cx="40" cy="30" rx="30" ry="16" fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1" transform="rotate(-15 40 30)"/>
-        <ellipse cx="90" cy="35" rx="25" ry="18" fill="#a855f7" fill-opacity="0.3" stroke="#a855f7" stroke-width="1" transform="rotate(20 90 35)"/>
-        <ellipse cx="65" cy="55" rx="28" ry="14" fill="#10b981" fill-opacity="0.3" stroke="#10b981" stroke-width="1"/>
-      </g>
-      <text x="95" y="130" fill="#bae6fd" font-size="10" text-anchor="middle">α-blending per pixel (u, v):</text>
-      <text x="95" y="146" fill="#e0f2fe" font-size="9" font-family="monospace" text-anchor="middle">L̂(u,v) = Σ l_i α_i ∏(1-α_j)</text>
+    <!-- Sub-Block: Encoder E (Trapezoid) -->
+    <g transform="translate(135, 55)">
+      <polygon points="0,10 95,28 95,82 0,100" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" filter="url(#softShadow)"/>
+      <text x="45" y="52" fill="#1e40af" font-size="11" font-weight="700" text-anchor="middle">Encoder E</text>
+      <text x="45" y="66" fill="#3b82f6" font-size="9" font-weight="600" text-anchor="middle">512 → 3</text>
     </g>
 
-    <!-- Arrow to Rendered Feature Map -->
-    <path d="M 455 140 L 495 140" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <!-- Arrow -->
+    <path d="M 235 112 L 260 112" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
 
-    <!-- 3. Rendered Latent Map -->
-    <g transform="translate(500, 65)">
-      <rect width="155" height="150" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
-      <rect x="15" y="12" width="125" height="65" rx="4" fill="#0f172a" stroke="#0284c7" stroke-width="0.8"/>
-      <text x="77" y="38" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Rendered Latent</text>
-      <text x="77" y="56" fill="#bae6fd" font-size="10" font-family="monospace" text-anchor="middle">L̂ ∈ R^(H×W×3)</text>
-      <rect x="15" y="85" width="125" height="50" rx="4" fill="#0369a1" fill-opacity="0.3"/>
-      <text x="77" y="103" fill="#fcd34d" font-size="10" font-weight="600" text-anchor="middle">Language Loss L_lang</text>
-      <text x="77" y="122" fill="#ffffff" font-size="9" font-family="monospace" text-anchor="middle">||(L̂ - L_gt) ⊙ M||_1</text>
+    <!-- Sub-Block: Compact 3D Latent -->
+    <g transform="translate(265, 55)">
+      <rect width="90" height="110" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#softShadow)"/>
+      <circle cx="45" cy="35" r="18" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+      <text x="45" y="40" fill="#1d4ed8" font-size="13" font-weight="800" text-anchor="middle">3D</text>
+      <text x="45" y="72" fill="#0f294a" font-size="10.5" font-weight="700" text-anchor="middle">Latent L</text>
+      <rect x="10" y="82" width="70" height="18" rx="4" fill="#eff6ff"/>
+      <text x="45" y="94" fill="#2563eb" font-size="8.5" font-weight="600" text-anchor="middle">Normalized</text>
     </g>
 
-    <!-- Bottom Stage Notes -->
-    <g transform="translate(25, 235)">
-      <rect width="630" height="115" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-      <text x="20" y="24" fill="#7dd3fc" font-size="12" font-weight="700">Two-Stage Decoupled Optimization Paradigm:</text>
-      <text x="20" y="48" fill="#e2e8f0" font-size="11.5">• <tspan fill="#38bdf8" font-weight="600">Stage 1 (Geometry 30k iters):</tspan> Optimize μ, Σ, α, c with RGB photometric + D-SSIM loss.</text>
-      <text x="20" y="68" fill="#e2e8f0" font-size="11.5">• <tspan fill="#38bdf8" font-weight="600">Stage 2 (Language 30k iters):</tspan> Freeze 3D geometry; optimize latent features l_i per level.</text>
-      <text x="20" y="88" fill="#e2e8f0" font-size="11.5">• Eliminates CUDA OOM; allows seamless rasterization at <tspan fill="#34d399" font-weight="700">&gt;100 FPS</tspan> real-time speed.</text>
-      <text x="20" y="106" fill="#94a3b8" font-size="10.5">Reference in Code: <tspan fill="#38bdf8">train.py</tspan> &amp; <tspan fill="#38bdf8">gaussian_renderer/__init__.py</tspan></text>
+    <!-- Arrow -->
+    <path d="M 360 112 L 385 112" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Sub-Block: Decoder D (Inverted Trapezoid) -->
+    <g transform="translate(390, 55)">
+      <polygon points="0,28 95,10 95,100 0,82" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" filter="url(#softShadow)"/>
+      <text x="50" y="52" fill="#1e40af" font-size="11" font-weight="700" text-anchor="middle">Decoder D</text>
+      <text x="50" y="66" fill="#3b82f6" font-size="9" font-weight="600" text-anchor="middle">3 → 512</text>
+    </g>
+
+    <!-- Arrow -->
+    <path d="M 490 112 L 515 112" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Sub-Block: Reconstructed 512D -->
+    <g transform="translate(520, 75)">
+      <circle cx="20" cy="37" r="18" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" filter="url(#softShadow)"/>
+      <text x="20" y="41" fill="#1d4ed8" font-size="11" font-weight="800" text-anchor="middle">F̂</text>
+      <text x="20" y="68" fill="#64748b" font-size="9" text-anchor="middle">512D</text>
+    </g>
+
+    <!-- Loss Equation Footer -->
+    <rect x="25" y="195" width="530" height="65" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <g transform="translate(40, 215)">
+      <circle cx="0" cy="0" r="3" fill="#2563eb"/>
+      <text x="10" y="4" fill="#1e3a8a" font-size="11" font-weight="600">Objective: <tspan fill="#0f294a" font-family="monospace" font-size="11">L_ae = ||F̂ - F||_2^2 + λ_cos · [1 - cos(F̂, F)]</tspan></text>
+      <circle cx="0" cy="22" r="3" fill="#2563eb"/>
+      <text x="10" y="26" fill="#1e3a8a" font-size="11" font-weight="600">Efficiency: <tspan fill="#64748b" font-weight="400">170.7× feature shrinkage enables smooth 3DGS feature training.</tspan></text>
     </g>
   </g>
 
+  <!-- Connective Feed Arrow from 2D Latent to 3DGS -->
+  <path d="M 330 365 L 330 405" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowDash)"/>
+  <rect x="250" y="375" width="160" height="20" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="330" y="389" fill="#1e40af" font-size="9.5" font-weight="700" text-anchor="middle">Ground Truth Latent L_gt = E(F)</text>
+
   <!-- ========================================================================= -->
-  <!-- SECTION D: Open-Vocabulary 3D Querying & Localization (Bottom-Right) -->
+  <!-- MODULE 3: 3D Language Gaussians & Tile Splatting (Bottom-Left) -->
   <!-- ========================================================================= -->
-  <g id="sectionD" transform="translate(760, 550)">
-    <rect width="680" height="370" rx="16" fill="url(#gradRose)" stroke="#f43f5e" stroke-width="1.5" stroke-opacity="0.4" filter="url(#shadow)"/>
+  <g id="module3" transform="translate(40, 415)">
+    <!-- Main Container -->
+    <rect width="580" height="275" rx="12" fill="url(#cardGrad)" stroke="#bfdbfe" stroke-width="1.2" filter="url(#cardShadow)"/>
     
-    <!-- Title Badge -->
-    <rect x="20" y="16" width="310" height="28" rx="14" fill="url(#badgeRose)"/>
-    <text x="175" y="34" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">D. Open-Vocabulary 3D Querying</text>
-    <text x="655" y="34" fill="#fda4af" font-size="12" font-weight="600" text-anchor="end">Sub-millisecond Relevancy</text>
+    <!-- Stage Label Badge -->
+    <rect x="18" y="14" width="220" height="24" rx="12" fill="url(#primaryBlue)"/>
+    <text x="128" y="30" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">3. 3D Language Gaussian Splatting</text>
+    <text x="560" y="30" fill="#2563eb" font-size="11" font-weight="600" text-anchor="end">&gt;100 FPS Rasterization</text>
 
-    <!-- 1. Text Query Prompt -->
-    <g transform="translate(25, 65)">
-      <rect width="135" height="150" rx="10" fill="#1e293b" stroke="#fda4af" stroke-width="1"/>
-      <rect x="12" y="12" width="111" height="26" rx="6" fill="#881337"/>
-      <text x="67" y="29" fill="#ffe4e6" font-size="10.5" font-weight="700" text-anchor="middle">Text Query q</text>
-      <rect x="12" y="46" width="111" height="34" rx="4" fill="#0f172a" stroke="#e11d48" stroke-width="0.8"/>
-      <text x="67" y="67" fill="#fb7185" font-size="10" font-family="monospace" text-anchor="middle">"a toy duck"</text>
+    <!-- Sub-Block: 3D Gaussian Representation -->
+    <g transform="translate(25, 55)">
+      <rect width="145" height="120" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#softShadow)"/>
+      <text x="72" y="20" fill="#0f294a" font-size="10.5" font-weight="700" text-anchor="middle">3D Gaussian G_i</text>
       
-      <!-- CLIP Text Encoder -->
-      <path d="M 67 85 L 67 100" stroke="#fb7185" stroke-width="1.5" marker-end="url(#arrowRose)"/>
-      <rect x="12" y="105" width="111" height="34" rx="4" fill="#4c0519"/>
-      <text x="67" y="119" fill="#fecdd3" font-size="9" text-anchor="middle">CLIP Text Enc Φ_txt</text>
-      <text x="67" y="132" fill="#ffffff" font-size="9" font-family="monospace" text-anchor="middle">F_txt ∈ R^512</text>
-    </g>
-
-    <!-- 2. Latent Feature Decoding -->
-    <g transform="translate(180, 65)">
-      <rect width="135" height="150" rx="10" fill="#1e293b" stroke="#fda4af" stroke-width="1"/>
-      <rect x="12" y="12" width="111" height="26" rx="6" fill="#881337"/>
-      <text x="67" y="29" fill="#ffe4e6" font-size="10.5" font-weight="700" text-anchor="middle">Rendered L̂ (3D)</text>
-      <text x="67" y="55" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Fast GPU Raster</text>
-      <path d="M 67 65 L 67 85" stroke="#fb7185" stroke-width="1.5" marker-end="url(#arrowRose)"/>
-      <rect x="12" y="90" width="111" height="48" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
-      <text x="67" y="108" fill="#a7f3d0" font-size="10" font-weight="700" text-anchor="middle">Decoder D</text>
-      <text x="67" y="126" fill="#ffffff" font-size="9" font-family="monospace" text-anchor="middle">F̂_render ∈ R^512</text>
-    </g>
-
-    <!-- Arrow to Matching -->
-    <path d="M 320 140 L 350 140" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)"/>
-
-    <!-- 3. Cosine Similarity & Relevancy Engine -->
-    <g transform="translate(355, 65)">
-      <rect width="145" height="150" rx="10" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
-      <rect x="12" y="12" width="121" height="26" rx="13" fill="#be123c"/>
-      <text x="72" y="29" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Semantic Matching</text>
+      <rect x="10" y="28" width="125" height="38" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="16" y="42" fill="#64748b" font-size="8.5" font-weight="600">Frozen Geometry:</text>
+      <text x="16" y="56" fill="#0f294a" font-size="9.5" font-family="monospace">μ_i, Σ_i, α_i, c_i</text>
       
-      <text x="72" y="58" fill="#fecdd3" font-size="10" text-anchor="middle">Cosine Dot Product:</text>
-      <text x="72" y="74" fill="#ffffff" font-size="9.5" font-family="monospace" text-anchor="middle">cos(F̂, F_txt)</text>
+      <rect x="10" y="70" width="125" height="42" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+      <text x="16" y="84" fill="#1e40af" font-size="8.5" font-weight="700">★ Trained Language:</text>
+      <text x="16" y="99" fill="#1d4ed8" font-size="10" font-weight="800" font-family="monospace">l_i^s, l_i^p, l_i^w ∈ ℝ³</text>
+    </g>
+
+    <!-- Arrow -->
+    <path d="M 175 115 L 205 115" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Sub-Block: Tile-based Splatting -->
+    <g transform="translate(210, 50)">
+      <rect width="170" height="130" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" filter="url(#softShadow)"/>
+      <rect x="15" y="10" width="140" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="85" y="25" fill="#1e40af" font-size="10.5" font-weight="700" text-anchor="middle">Tile-based Splatting</text>
       
-      <rect x="10" y="88" width="125" height="48" rx="6" fill="#881337"/>
-      <text x="72" y="104" fill="#fef08a" font-size="9.5" font-weight="700" text-anchor="middle">Canonical Relevancy</text>
-      <text x="72" y="122" fill="#fef9c3" font-size="8.5" text-anchor="middle">Softmax vs "desk/floor"</text>
+      <!-- Ellipses representing 3D splats -->
+      <g transform="translate(25, 42)">
+        <ellipse cx="35" cy="22" rx="26" ry="14" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" transform="rotate(-15 35 22)"/>
+        <ellipse cx="75" cy="26" rx="22" ry="16" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.2" transform="rotate(20 75 26)"/>
+        <ellipse cx="55" cy="46" rx="25" ry="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
+      </g>
+      
+      <text x="85" y="112" fill="#64748b" font-size="9" text-anchor="middle">α-blending per pixel (u,v):</text>
+      <text x="85" y="123" fill="#1e3a8a" font-size="9" font-family="monospace" font-weight="600" text-anchor="middle">L̂ = Σ l_i α_i ∏(1 - α_j)</text>
     </g>
 
-    <!-- Arrow to Heatmap / 3D Box -->
-    <path d="M 505 140 L 535 140" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)"/>
+    <!-- Arrow -->
+    <path d="M 385 115 L 415 115" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
 
-    <!-- 4. Resulting 3D Heatmap & BBoxes -->
-    <g transform="translate(540, 65)">
-      <rect width="115" height="150" rx="10" fill="#1e293b" stroke="#fda4af" stroke-width="1"/>
-      <text x="57" y="24" fill="#fecdd3" font-size="11" font-weight="700" text-anchor="middle">3D Localization</text>
-      <rect x="12" y="34" width="91" height="65" rx="4" fill="#0f172a" stroke="#e11d48" stroke-width="0.8"/>
-      <!-- Glowing Heatmap circle -->
-      <circle cx="57" cy="66" r="20" fill="#f43f5e" fill-opacity="0.4" stroke="#fb7185" stroke-width="1.5" filter="url(#glowPurple)"/>
-      <circle cx="57" cy="66" r="10" fill="#fbbf24"/>
-      <!-- Bounding box -->
-      <rect x="30" y="44" width="54" height="44" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="2 2"/>
-      <text x="57" y="116" fill="#86efac" font-size="9.5" font-weight="700" text-anchor="middle">3D Bounding Box</text>
-      <text x="57" y="132" fill="#94a3b8" font-size="9" text-anchor="middle">High-Precision Mask</text>
+    <!-- Sub-Block: Rendered Latent Map -->
+    <g transform="translate(420, 55)">
+      <rect width="135" height="120" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#softShadow)"/>
+      <text x="67" y="20" fill="#0f294a" font-size="10.5" font-weight="700" text-anchor="middle">Rendered Latent</text>
+      
+      <rect x="12" y="28" width="111" height="38" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="67" y="45" fill="#1d4ed8" font-size="11" font-weight="800" text-anchor="middle">L̂ ∈ ℝ^(H×W×3)</text>
+      <text x="67" y="58" fill="#64748b" font-size="8.5" text-anchor="middle">Tile Raster Output</text>
+      
+      <rect x="12" y="70" width="111" height="42" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="67" y="85" fill="#1e40af" font-size="9" font-weight="700" text-anchor="middle">Language Loss</text>
+      <text x="67" y="100" fill="#0f294a" font-size="9" font-family="monospace" text-anchor="middle">||(L̂ - L_gt) ⊙ M||_1</text>
     </g>
 
-    <!-- Bottom Query Mechanism Box -->
-    <g transform="translate(25, 235)">
-      <rect width="630" height="115" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-      <text x="20" y="24" fill="#fda4af" font-size="12" font-weight="700">Open-Vocabulary Relevancy Formulation:</text>
-      <text x="20" y="48" fill="#f8fafc" font-size="11.5" font-family="monospace">Rel(q) = exp( cos(F̂, F_q) / τ ) / [ exp( cos(F̂, F_q) / τ ) + Σ exp( cos(F̂, F_b) / τ ) ]</text>
-      <text x="20" y="70" fill="#cbd5e1" font-size="11">• Suppresses background table/wall bias using negative priors {"desk", "background"}.</text>
-      <text x="20" y="90" fill="#cbd5e1" font-size="11">• Query latency: <tspan fill="#fb7185" font-weight="700">&lt;5 milliseconds</tspan> per view; real-time interactive exploration.</text>
-      <text x="20" y="106" fill="#94a3b8" font-size="10.5">Reference in Code: <tspan fill="#38bdf8">render.py</tspan> &amp; <tspan fill="#38bdf8">index.html</tspan> (interactive query viewer)</text>
+    <!-- Decoupled Strategy Footer -->
+    <rect x="25" y="195" width="530" height="65" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <g transform="translate(40, 215)">
+      <circle cx="0" cy="0" r="3" fill="#2563eb"/>
+      <text x="10" y="4" fill="#1e3a8a" font-size="11" font-weight="600">Stage 1: <tspan fill="#64748b" font-weight="400">Optimize 3DGS geometry (μ, Σ, α, c) via RGB photometric loss (30k iters).</tspan></text>
+      <circle cx="0" cy="22" r="3" fill="#2563eb"/>
+      <text x="10" y="26" fill="#1e3a8a" font-size="11" font-weight="600">Stage 2: <tspan fill="#64748b" font-weight="400">Freeze geometry; solely optimize language feature l_i (30k iters).</tspan></text>
+    </g>
+  </g>
+
+  <!-- Connective Arrow from Rendered 3D Latent to Querying Module -->
+  <path d="M 590 530 L 660 530" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowDash)"/>
+
+  <!-- ========================================================================= -->
+  <!-- MODULE 4: Open-Vocabulary 3D Querying (Bottom-Right) -->
+  <!-- ========================================================================= -->
+  <g id="module4" transform="translate(660, 415)">
+    <!-- Main Container -->
+    <rect width="580" height="275" rx="12" fill="url(#cardGrad)" stroke="#bfdbfe" stroke-width="1.2" filter="url(#cardShadow)"/>
+    
+    <!-- Stage Label Badge -->
+    <rect x="18" y="14" width="200" height="24" rx="12" fill="url(#primaryBlue)"/>
+    <text x="118" y="30" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">4. Open-Vocabulary 3D Query</text>
+    <text x="560" y="30" fill="#2563eb" font-size="11" font-weight="600" text-anchor="end">&lt;5 ms Query Latency</text>
+
+    <!-- Sub-Block: Text Prompt -->
+    <g transform="translate(20, 55)">
+      <rect width="115" height="120" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#softShadow)"/>
+      <rect x="8" y="10" width="99" height="22" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="57" y="25" fill="#1e40af" font-size="9.5" font-weight="700" text-anchor="middle">Text Query q</text>
+      
+      <rect x="8" y="36" width="99" height="26" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="57" y="53" fill="#2563eb" font-size="9" font-family="monospace" font-weight="700" text-anchor="middle">"a toy duck"</text>
+      
+      <path d="M 57 66 L 57 78" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+      
+      <rect x="8" y="82" width="99" height="28" rx="4" fill="url(#primaryBlue)"/>
+      <text x="57" y="95" fill="#ffffff" font-size="8.5" text-anchor="middle">CLIP Text Enc</text>
+      <text x="57" y="106" fill="#bfdbfe" font-size="9" font-family="monospace" font-weight="700" text-anchor="middle">F_txt ∈ ℝ^(512)</text>
+    </g>
+
+    <!-- Arrow -->
+    <path d="M 140 115 L 165 115" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Sub-Block: Latent Decoding -->
+    <g transform="translate(170, 55)">
+      <rect width="115" height="120" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#softShadow)"/>
+      <rect x="8" y="10" width="99" height="22" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="57" y="25" fill="#1e40af" font-size="9.5" font-weight="700" text-anchor="middle">Rendered L̂</text>
+      
+      <text x="57" y="46" fill="#64748b" font-size="9" text-anchor="middle">3D Latent Map</text>
+      
+      <path d="M 57 52 L 57 66" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+      
+      <rect x="8" y="70" width="99" height="40" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+      <text x="57" y="86" fill="#1e40af" font-size="9.5" font-weight="700" text-anchor="middle">Decoder D</text>
+      <text x="57" y="102" fill="#1d4ed8" font-size="9.5" font-weight="800" font-family="monospace" text-anchor="middle">F̂ ∈ ℝ^(512)</text>
+    </g>
+
+    <!-- Arrow -->
+    <path d="M 290 115 L 315 115" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Sub-Block: Semantic Matching & Relevancy -->
+    <g transform="translate(320, 50)">
+      <rect width="130" height="130" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" filter="url(#softShadow)"/>
+      <rect x="10" y="10" width="110" height="22" rx="11" fill="url(#primaryBlue)"/>
+      <text x="65" y="25" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">Matching Engine</text>
+      
+      <text x="65" y="48" fill="#64748b" font-size="9" text-anchor="middle">Cosine Dot Product</text>
+      <text x="65" y="62" fill="#0f294a" font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">cos(F̂, F_txt)</text>
+      
+      <rect x="8" y="74" width="114" height="46" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="65" y="90" fill="#1e40af" font-size="9" font-weight="700" text-anchor="middle">Canonical Relevancy</text>
+      <text x="65" y="102" fill="#2563eb" font-size="8" text-anchor="middle">Softmax vs. Null</text>
+      <text x="65" y="113" fill="#64748b" font-size="7.5" font-family="monospace" text-anchor="middle">{"desk", "table"}</text>
+    </g>
+
+    <!-- Arrow -->
+    <path d="M 455 115 L 480 115" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Sub-Block: 3D Localization / Output -->
+    <g transform="translate(485, 55)">
+      <rect width="80" height="120" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#softShadow)"/>
+      <text x="40" y="18" fill="#0f294a" font-size="9.5" font-weight="700" text-anchor="middle">3D Target</text>
+      
+      <rect x="8" y="26" width="64" height="52" rx="4" fill="#f0f7ff" stroke="#3b82f6" stroke-width="0.8"/>
+      <!-- Target visualization -->
+      <circle cx="40" cy="52" r="14" fill="#bfdbfe" opacity="0.6"/>
+      <circle cx="40" cy="52" r="7" fill="#2563eb"/>
+      <rect x="22" y="36" width="36" height="32" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="2 2"/>
+      
+      <text x="40" y="95" fill="#1e40af" font-size="9" font-weight="700" text-anchor="middle">3D Box</text>
+      <text x="40" y="108" fill="#64748b" font-size="8" text-anchor="middle">Clear Mask</text>
+    </g>
+
+    <!-- Relevancy Formula Footer -->
+    <rect x="20" y="195" width="540" height="65" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <g transform="translate(35, 215)">
+      <circle cx="0" cy="0" r="3" fill="#2563eb"/>
+      <text x="10" y="4" fill="#1e3a8a" font-size="11" font-weight="600">Relevancy: <tspan fill="#0f294a" font-family="monospace" font-size="10.5">Rel(q) = exp(cos(F̂, F_q)/τ) / [exp(...) + Σ exp(cos(F̂, F_b)/τ)]</tspan></text>
+      <circle cx="0" cy="22" r="3" fill="#2563eb"/>
+      <text x="10" y="26" fill="#1e3a8a" font-size="11" font-weight="600">Fast Query: <tspan fill="#64748b" font-weight="400">Decodes 3D latent and scores relevancy in &lt;5 ms per view.</tspan></text>
     </g>
   </g>
 

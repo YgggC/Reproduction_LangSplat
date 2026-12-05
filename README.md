@@ -117,7 +117,7 @@ flowchart TD
     D & F -->|Step 6: 30k Iters| G[LangSplat 3D Language Gaussians]
     G -->|Step 7| H[Multi-View Novel Rendering]
     H -->|Step 8: Relevancy Scoring| I[Open-Vocabulary 3D Query Heatmaps]
-    G & I -->|Auto-Generated| J[experiment_report.md & benchmark_summary.json]
+    
 ```
 
 ### Two Ways to Run:
@@ -158,19 +158,7 @@ custom_scene_reproduction/
 │   ├── cloud_forensic_timeline.json     # Filesystem timestamp forensics
 │   └── tfevents_verified_metrics.json   # TensorBoard binary protobuf verified metrics
 └── results/
-    ├── 00_original.png
-    ├── 01_a_toy_duck.png
-    ├── 02_a_roast_duck_food.png
-    ├── 03_a_green_frog_toy.png
-    ├── 04_peanuts.png
-    ├── 05_a_red_panda_plush_toy_doll.png
-    ├── 06_a_chinese_Kebab_plush_toy.png
-    ├── 07_a_red_chili_pepper_plush_toy.png
-    ├── 08_a_plastic_bubble_milk_tea_model.png
-    ├── 09_duck.png
-    ├── 10_frog.png
-    ├── 11_chili.png
-    └── 12_red_chili.png
+  
 ```
 
 ---
